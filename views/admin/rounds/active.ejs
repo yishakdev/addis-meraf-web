@@ -1,0 +1,96 @@
+<%- include('../partials/header.ejs') %> <%- include('../partials/sidebar.ejs')
+%>
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>Active Rounds</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+            <li class="breadcrumb-item active">Active Rounds</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+
+  <!-- Main content -->
+  <section class="content">
+    <% if (error !="" ) { %>
+    <div class="alert alert-danger text-capitalize" id="messages">
+      <%= error %>
+    </div>
+    <% } %> <% if (message !="" ) { %>
+    <div class="alert alert-success text-capitalize" id="messages">
+      <%= message %>
+    </div>
+    <% } %>
+
+    <div id="table-wrapper">
+      <table class="table table-bordered table-striped" id="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Price</th>
+            <th scope="col">Return</th>
+            <th scope="col">Commission Amount</th>
+            <th scope="col">Edit</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (var i=0; i < rounds.length; i++){ %>
+          <tr>
+            <th scope="row"><%= rounds[i].id %></th>
+            <td><%= rounds[i].title %></td>
+            <td><%= rounds[i].price %></td>
+            <td><%= rounds[i].return %></td>
+            <td><%= rounds[i].commissionAmount %></td>
+            <td>
+              <a
+                href="/admin/rounds/edit/<%= rounds[i].id %>"
+                class="btn btn-sm btn-primary"
+                >Edit</a
+              >
+            </td>
+            <td>
+              <a
+                href="/admin/rounds/delete/<%= rounds[i].id %>"
+                class="btn btn-sm btn-danger"
+                >Delete</a
+              >
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+
+<%- include('../partials/footer.ejs') %>
+
+<script>
+  $(document).ready(function () {
+    $("#table")
+      .DataTable({
+        responsive: true,
+        lengthChange: false,
+        autoWidth: false,
+        buttons: ["copy", "csv", "excel", "pdf", "print", "colvis"],
+      })
+      .buttons()
+      .container()
+      .appendTo("#table-wrapper .col-md-6:eq(0)");
+  });
+</script>

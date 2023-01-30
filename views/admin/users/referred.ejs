@@ -1,0 +1,48 @@
+<div id="table-wrapper table-responsive w-100">
+  <table class="table table-bordered table-striped" id="table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Name</th>
+        <th scope="col">Phone</th>
+        <!-- <th scope="col">Avatar</th> -->
+        <th scope="col">Balance</th>
+        <th scope="col">Round</th>
+        <!-- <th scope="col">Referred Users</th> -->
+        <!-- <th scope="col">Bank Name</th> -->
+        <!-- <th scope="col">Account Holder Name</th> -->
+        <!-- <th scope="col">Account Number</th> -->
+      </tr>
+    </thead>
+    <tbody>
+      <% for (var i=0; i < users.length; i++){ %>
+      <tr>
+        <th scope="row"><%= users[i].id %></th>
+        <td><%= users[i].first_name %> <%= users[i].last_name %></td>
+        <td><%= users[i].phone %></td>
+        <!-- <td>
+                        <button class="btn btn-secondary btn-sm" onclick="showAvatar('<%= users[i].avatar %>')">Show
+                            Avatar</button>
+                    </td> -->
+        <td><%= users[i].balance %></td>
+        <td><%= users[i].round %></td>
+        <!-- <td>
+                        <button class="btn btn-sm btn-secondary"
+                            onclick="showReferredUsers('<%= users[i].referral_code %>')">Show
+                            Referred
+                            Users</button>
+                    </td> -->
+        <!-- <td>
+                        <%= users[i].bank_name %>
+                    </td>
+                    <td>
+                        <%= users[i].account_holder_name %>
+                    </td>
+                    <td>
+                        <%= users[i].account_number %>
+                    </td> -->
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

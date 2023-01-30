@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+
+    <title>Starting New Round - Addis Meraf</title>
+
+    <!-- Custom fonts for this template-->
+    <link
+      href="/public/user/vendor/fontawesome-free/css/all.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+      rel="stylesheet"
+    />
+
+    <!-- Custom styles for this template-->
+    <link href="/public/user/css/sb-admin-2.min.css" rel="stylesheet" />
+  </head>
+
+  <body id="page-top">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+      <!-- Sidebar -->
+      <%- include('./partials/sidebar.ejs') %>
+      <!-- End of Sidebar -->
+
+      <!-- Content Wrapper -->
+      <div id="content-wrapper" class="d-flex flex-column">
+        <!-- Main Content -->
+        <div id="content">
+          <!-- Topbar -->
+          <%- include('./partials/header.ejs') %>
+          <!-- End of Topbar -->
+
+          <!-- Begin Page Content -->
+          <div class="container-fluid">
+            <h1 class="h3 mb-4 text-gray-800">Starting New Round</h1>
+
+            <% if (error != "") { %>
+            <div class="alert alert-danger">
+              <li><%= error %></li>
+            </div>
+            <% } %> <% if (message != "") { %>
+            <div class="alert alert-success">
+              <li><%= message %></li>
+            </div>
+            <% } %>
+
+            <!--  -->
+            <% if (typeof paidUser=='undefined' ) { %>
+            <div class="card">
+              <div class="card-body">
+                <p>
+                  Unable To Show Bank Information. Please Use This Phone Number
+                  To Get Support: +251911352321 / +251919202172 / +251932711072
+                </p>
+              </div>
+            </div>
+            <% } else { %>
+
+            <div class="card">
+              <div class="card-body">
+                <p class="card-text">
+                  <strong>Bank Name:</strong>
+                  <%= paidUser.bank_name %>
+                </p>
+                <p class="card-text">
+                  <strong>Account Holder Name:</strong>
+                  <%= paidUser.account_holder_name %>
+                </p>
+                <p class="card-text">
+                  <strong>Account Number:</strong>
+                  <%= paidUser.account_number %>
+                </p>
+                <p class="card-text">
+                  <strong>Phone Number:</strong>
+                  <%= paidUser.phone %>
+                </p>
+                <p class="card-text">
+                  <strong>Amount To Pay:</strong>
+                  <%= amountToPay %> ETB
+                </p>
+              </div>
+            </div>
+
+            <% } %> <% if (typeof paidUser!='undefined' ) { %>
+            <input
+              type="hidden"
+              name="receiver_id"
+              value="<%= paidUser.id %>"
+            />
+            <% } %>
+
+            <form
+              action="/user/payment/pay/<%= round %>"
+              class="user mt-3"
+              method="post"
+              id="form"
+              enctype="multipart/form-data"
+            >
+              <div class="form-group">
+                <div class="custom-file">
+                  <input
+                    type="file"
+                    class="custom-file-input"
+                    id="receipt"
+                    name="receipt"
+                  />
+                  <label
+                    class="custom-file-label"
+                    for="receipt"
+                    id="receiptLabel"
+                    >Upload Receipt</label
+                  >
+                </div>
+
+                <input type="hidden" name="amount" value="<%= amountToPay %>" />
+                <input type="hidden" name="round" value="<%= round %>" />
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary btn-user btn-block"
+                id="payBtn"
+              >
+                Pay
+              </button>
+            </form>
+          </div>
+
+          <!-- /.container-fluid -->
+        </div>
+        <!-- End of Main Content -->
+
+        <!-- Footer -->
+        <%- include('./partials/footer.ejs') %>
+        <!-- End of Footer -->
+      </div>
+      <!-- End of Content Wrapper -->
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+      <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/public/user/vendor/jquery/jquery.min.js"></script>
+    <script src="/public/user/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="/public/user/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/public/user/js/sb-admin-2.min.js"></script>
+
+    <script>
+      document.getElementById("receipt").onchange = function () {
+        document.getElementById("receiptLabel").innerText = "Image Selected";
+      };
+
+      const form = document.getElementById("form");
+      const payBtn = document.getElementById("payBtn");
+      const receipt = document.getElementById("receipt");
+
+      payBtn.addEventListener("click", function () {
+        if (receipt.value == "") {
+          return alert("Upload Receipt First!");
+        }
+
+        form.submit();
+      });
+    </script>
+  </body>
+</html>

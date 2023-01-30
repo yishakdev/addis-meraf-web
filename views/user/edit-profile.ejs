@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+
+    <title>Edit Profile - Addis Meraf</title>
+
+    <!-- Custom fonts for this template-->
+    <link
+      href="/public/user/vendor/fontawesome-free/css/all.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+      rel="stylesheet"
+    />
+
+    <!-- Custom styles for this template-->
+    <link href="/public/user/css/sb-admin-2.min.css" rel="stylesheet" />
+  </head>
+
+  <body id="page-top">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+      <!-- Sidebar -->
+      <%- include('./partials/sidebar.ejs') %>
+      <!-- End of Sidebar -->
+
+      <!-- Content Wrapper -->
+      <div id="content-wrapper" class="d-flex flex-column">
+        <!-- Main Content -->
+        <div id="content">
+          <!-- Topbar -->
+          <%- include('./partials/header.ejs') %>
+          <!-- End of Topbar -->
+
+          <!-- Begin Page Content -->
+          <div class="container-fluid">
+            <h1 class="h3 mb-4 text-gray-800">Edit Profile</h1>
+
+            <% if (error != "") { %>
+            <div class="alert alert-danger">
+              <li><%= error %></li>
+            </div>
+            <% } %> <% if (message != "") { %>
+            <div class="alert alert-success">
+              <li><%= message %></li>
+            </div>
+            <% } %>
+
+            <form action="/user/edit-profile" class="user" method="post">
+              <div class="form-group row">
+                <div class="col-sm-6 mb-3 mb-sm-0">
+                  <input
+                    type="text"
+                    class="form-control form-control-user"
+                    placeholder="First Name"
+                    name="first_name"
+                    value="<%= user.first_name %>"
+                  />
+                </div>
+                <div class="col-sm-6">
+                  <input
+                    type="text"
+                    class="form-control form-control-user"
+                    placeholder="Last Name"
+                    name="last_name"
+                    value="<%= user.last_name %>"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <select class="custom-select" name="bank_name" id="bank_name">
+                  <option value="<%= user.bank_name %>">
+                    <%= user.bank_name %>
+                  </option>
+                  <option value="Abay Bank">Abay Bank</option>
+                  <option value="Abyssinia">Abyssinia Bank</option>
+                  <option value="Addis Bank">Addis Bank</option>
+                  <option value="Amhara Bank">Amhara Bank</option>
+                  <option value="Anbesa Bank">Anbesa Bank</option>
+                  <option value="Awash Bank">Awash Bank</option>
+                  <option value="Brehan Bank">Brehan Bank</option>
+                  <option value="Bunna Bank">Bunna Bank</option>
+                  <option value="Commercial Bank Of Ethiopia">CBE</option>
+                  <option value="Cooperative Bank Of Oromia">COOP</option>
+                  <option value="Dashen Bank">Dashen Bank</option>
+                  <option value="Debub Global Bank">Debub Global Bank</option>
+                  <option value="Enat Bank">Enat Bank</option>
+                  <option value="Hibret Bank">Hibret Bank</option>
+                  <option value="Nib Bank">Nib Bank</option>
+                  <option value="Oromia Bank">Oromia Bank</option>
+                  <option value="Wegagen Bank">Wegagen Bank</option>
+                  <option value="Zemen Bank">Zemen Bank</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="text"
+                  class="form-control form-control-user"
+                  placeholder="Account Holder Name"
+                  name="account_holder_name"
+                  value="<%= user.account_holder_name %>"
+                />
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="text"
+                  class="form-control form-control-user"
+                  placeholder="Account Number"
+                  name="account_number"
+                  value="<%= user.account_number %>"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-user btn-block">
+                Update
+              </button>
+            </form>
+          </div>
+
+          <!-- /.container-fluid -->
+        </div>
+        <!-- End of Main Content -->
+
+        <!-- Footer -->
+        <%- include('./partials/footer.ejs') %>
+        <!-- End of Footer -->
+      </div>
+      <!-- End of Content Wrapper -->
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+      <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/public/user/vendor/jquery/jquery.min.js"></script>
+    <script src="/public/user/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="/public/user/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/public/user/js/sb-admin-2.min.js"></script>
+  </body>
+</html>
