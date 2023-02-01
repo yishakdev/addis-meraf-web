@@ -19,6 +19,7 @@ const adController = require("../controllers/adController");
 const roundController = require("../controllers/roundController");
 const bankController = require("../controllers/bankController");
 const uploadAd = require("../middlewares/uploadAd");
+const settingsController = require("../controllers/settingsController");
 
 // Public
 router.get("/", publicController.homePage);
@@ -208,5 +209,14 @@ router.get(
   pointController.done
 );
 // End Points
+
+// Settings
+router.get("/admin/settings", hasAuthAdmin, settingsController.settings);
+router.post(
+  "/admin/settings/updateTermsAndConditions",
+  hasAuthAdmin,
+  settingsController.updateTermsAndConditions
+);
+// End Settings
 
 module.exports = router;

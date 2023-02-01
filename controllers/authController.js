@@ -171,6 +171,11 @@ const authController = {
         return res.redirect("back");
       }
 
+      if (user.status !== "active") {
+        req.flash("error", "Wait For Approval!");
+        return res.redirect("back");
+      }
+
       req.session.hasAuth = true;
       req.session.userId = user.id;
 

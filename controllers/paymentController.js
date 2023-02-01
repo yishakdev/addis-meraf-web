@@ -335,19 +335,35 @@ const paymentController = {
         },
       });
 
-      var index = allUsers.findIndex((obj) => obj.id == parseInt(req.body.id));
+      if (req.body.id == null) {
+        index = allUsers.length + 1;
 
-      index = index + 1;
+        const paidUserIndex = Math.floor(index / 8);
 
-      const paidUserIndex = Math.floor(index / 8);
+        const paidUser = allUsers[paidUserIndex - 1];
 
-      const paidUser = allUsers[paidUserIndex - 1];
+        if (paidUser.hasFinishedCurrentRound == "true") {
+          return res.status(200).send("null");
+        }
 
-      if (paidUser.hasFinishedCurrentRound == "true") {
-        return res.status(200).send(null);
+        return res.status(200).send(paidUser);
+      } else {
+        var index = allUsers.findIndex(
+          (obj) => obj.id == parseInt(req.body.id)
+        );
+
+        index = index + 1;
+
+        const paidUserIndex = Math.floor(index / 8);
+
+        const paidUser = allUsers[paidUserIndex - 1];
+
+        if (paidUser.hasFinishedCurrentRound == "true") {
+          return res.status(200).send("null");
+        }
+
+        return res.status(200).send(paidUser);
       }
-
-      return res.status(200).send(paidUser);
     } catch (err) {
       return res.status(500).json({
         messageType: "error",

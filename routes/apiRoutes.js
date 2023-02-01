@@ -51,11 +51,7 @@ router.post(
   hasAuthAPI,
   paymentController.payFromAPI
 );
-router.post(
-  "/paidUserDetails",
-  hasAuthAPI,
-  paymentController.getPaidUserDetails
-);
+router.post("/paidUserDetails", paymentController.getPaidUserDetails);
 router.post(
   "/payCommission",
   uploadReceipt.single("receipt"),

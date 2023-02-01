@@ -57,7 +57,7 @@ const adController = {
         image: req.file.filename,
       });
 
-      req.flash("error", "Image Inserted Successfully!");
+      req.flash("message", "Image Inserted Successfully!");
       return res.redirect("back");
     } catch (err) {
       req.flash("error", "Unknown Error Occurred, Please try again!");
