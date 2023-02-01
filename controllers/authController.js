@@ -91,7 +91,7 @@ const authController = {
 
       await models.User.update(
         {
-          point: JSON.stringify(parseInt(referringUser.point) + 50),
+          point: JSON.stringify(parseInt(referringUser.point) + 80),
         },
         {
           where: {
@@ -431,7 +431,7 @@ const authController = {
 
       await models.User.update(
         {
-          point: JSON.stringify(parseInt(referringUser.point) + 50),
+          point: JSON.stringify(parseInt(referringUser.point) + 80),
         },
         {
           where: {
