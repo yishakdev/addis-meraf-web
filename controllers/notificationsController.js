@@ -100,7 +100,7 @@ const notificationsController = {
       ) {
         const round = await models.Round.findOne({
           where: {
-            title: nextRound(receiverUser.round),
+            title: receiverUser.round,
           },
         });
 
@@ -293,7 +293,7 @@ const notificationsController = {
       ) {
         const round = await models.Round.findOne({
           where: {
-            title: nextRound(receiverUser.round),
+            title: receiverUser.round,
           },
         });
 
@@ -304,7 +304,7 @@ const notificationsController = {
             round.commissionAmount +
             " In Order To Approve The Rest Notifications. Please click ok to pay. If You Have Already Paid We Are Reviewing Your Request. We Will Get Back To You As Soon As Possible.",
           messageCode: 2,
-          amount: Math.ceil(roundTotalPrice * 0.025),
+          amount: round.commissionAmount,
         });
       }
 
