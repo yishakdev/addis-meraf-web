@@ -1,0 +1,66 @@
+<%- include('./partials/header.ejs') %> <%- include('./partials/sidebar.ejs') %>
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>Bank Account</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+            <li class="breadcrumb-item active">Bank Account</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+
+  <!-- Main content -->
+  <section class="content">
+    <% if (message !="" ) { %>
+    <div class="alert alert-success text-capitalize" id="messages">
+      <%= message %>
+    </div>
+    <% } %>
+
+    <form action="/admin/bank" method="post">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Bank..."
+        value="<%= bank.bankName %>"
+        name="bankName"
+        required
+      />
+      <input
+        type="text"
+        class="form-control mt-3"
+        placeholder="Bank Account Holder Name..."
+        value="<%= bank.bankHolderName %>"
+        name="bankHolderName"
+        required
+      />
+      <input
+        type="number"
+        class="form-control mt-3"
+        placeholder="Account Number..."
+        value="<%= bank.bankAccountNumber %>"
+        name="bankAccountNumber"
+        required
+      />
+
+      <button type="submit" class="btn btn-block btn-secondary mt-3">
+        Update
+      </button>
+    </form>
+  </section>
+  <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+
+<%- include('./partials/footer.ejs') %>

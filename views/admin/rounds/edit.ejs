@@ -1,0 +1,77 @@
+<%- include('../partials/header.ejs') %> <%- include('../partials/sidebar.ejs')
+%>
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>Edit Round</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+            <li class="breadcrumb-item active">Edit Round</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+
+  <!-- Main content -->
+  <section class="content">
+    <% if (message !="" ) { %>
+    <div class="alert alert-success text-capitalize" id="messages">
+      <%= message %>
+    </div>
+    <% } %>
+
+    <form action="/admin/rounds/edit/<%= round.id %>" method="post">
+      <input
+        required
+        type="text"
+        class="form-control"
+        placeholder="Title..."
+        name="title"
+        value="<%= round.title %>"
+      />
+      <input
+        required
+        type="number"
+        class="form-control mt-3"
+        placeholder="Price..."
+        name="price"
+        value="<%= round.price %>"
+      />
+      <input
+        required
+        type="number"
+        class="form-control mt-3"
+        placeholder="Return..."
+        name="return"
+        value="<%= round.return %>"
+      />
+      <input
+        required
+        type="number"
+        class="form-control mt-3"
+        placeholder="Commission Amount..."
+        name="commission_amount"
+        value="<%= round.commissionAmount %>"
+      />
+
+      <input
+        type="submit"
+        class="btn btn-block btn-primary mt-3 mb-3"
+        value="Update"
+      />
+    </form>
+  </section>
+  <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+
+<%- include('../partials/footer.ejs') %>

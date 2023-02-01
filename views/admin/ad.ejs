@@ -1,0 +1,82 @@
+<%- include('./partials/header.ejs') %> <%- include('./partials/sidebar.ejs') %>
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>Ad</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+            <li class="breadcrumb-item active">Ad</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+
+  <!-- Main content -->
+  <section class="content">
+    <% if (message !="" ) { %>
+    <div class="alert alert-success text-capitalize" id="messages">
+      <%= message %>
+    </div>
+    <% } %> <% if (error !="" ) { %>
+    <div class="alert alert-danger text-capitalize" id="messages">
+      <%= error %>
+    </div>
+    <% } %>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Image</th>
+          <th scope="col">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (var i = 0; i < ads.length; i++) { %>
+        <tr>
+          <th scope="row"><%= ads[i].id %></th>
+          <td>
+            <img
+              src="/public/uploads/ad/<%= ads[i].image %>"
+              style="width: 100px"
+            />
+          </td>
+          <td>
+            <a
+              href="/admin/ad/delete/<%= ads[i].id %>"
+              class="btn btn-sm btn-danger"
+              >Delete</a
+            >
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+
+    <h3 class="mt-5">Add Image Ad</h3>
+
+    <form action="/admin/ad" method="post" enctype="multipart/form-data">
+      <label for="ad">Ad</label>
+      <input type="file" class="form-control" name="ad" id="ad" />
+
+      <input
+        type="submit"
+        value="Ad Image"
+        class="btn btn-block btn-secondary mt-3 mb-3"
+      />
+    </form>
+  </section>
+  <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+
+<%- include('./partials/footer.ejs') %>

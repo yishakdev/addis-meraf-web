@@ -1,0 +1,223 @@
+<%- include('../partials/header.ejs') %> <%- include('../partials/sidebar.ejs')
+%>
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>Active Users</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+            <li class="breadcrumb-item active">Active Users</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+
+  <!-- Main content -->
+  <section class="content">
+    <% if (error !="" ) { %>
+    <div class="alert alert-danger text-capitalize" id="messages">
+      <%= error %>
+    </div>
+    <% } %> <% if (message !="" ) { %>
+    <div class="alert alert-success text-capitalize" id="messages">
+      <%= message %>
+    </div>
+    <% } %>
+
+    <div id="table-wrapper">
+      <table class="table table-bordered table-striped" id="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Phone</th>
+            <th scope="col">Avatar</th>
+            <th scope="col">Balance</th>
+            <th scope="col">Round</th>
+            <th scope="col">Point</th>
+            <th scope="col">Referral Code</th>
+            <th scope="col">Referred Users</th>
+            <th scope="col">Bank Name</th>
+            <th scope="col">Account Holder Name</th>
+            <th scope="col">Account Number</th>
+            <th scope="col">Receipt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (var i=0; i < users.length; i++){ %>
+          <tr>
+            <th scope="row"><%= users[i].id %></th>
+            <td><%= users[i].first_name %> <%= users[i].last_name %></td>
+            <td><%= users[i].phone %></td>
+            <td>
+              <button
+                class="btn btn-secondary btn-sm"
+                onclick="showAvatar('<%= users[i].avatar %>')"
+              >
+                Show Avatar
+              </button>
+            </td>
+            <td><%= users[i].balance %></td>
+            <td><%= users[i].round %></td>
+            <td><%= users[i].point %></td>
+            <td><%= users[i].referral_code %></td>
+            <td>
+              <button
+                class="btn btn-sm btn-secondary"
+                onclick="showReferredUsers('<%= users[i].referral_code %>')"
+              >
+                Show Referred Users
+              </button>
+            </td>
+            <td><%= users[i].bank_name %></td>
+            <td><%= users[i].account_holder_name %></td>
+            <td><%= users[i].account_number %></td>
+            <td>
+              <button
+                class="btn btn-sm btn-secondary"
+                onclick="showReceipt('<%= users[i].receipt %>')"
+              >
+                Show Receipt
+              </button>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+
+<div class="modal" tabindex="-1" id="avatarModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Avatar</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="avatarImage" class="img-fluid" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" tabindex="-1" id="referralModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Referred Users</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" tabindex="-1" id="receiptModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Receipt</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="receiptImage" class="img-fluid" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer.ejs') %>
+
+<script>
+  $(document).ready(function () {
+    $("#table")
+      .DataTable({
+        responsive: true,
+        lengthChange: false,
+        autoWidth: false,
+        buttons: ["copy", "csv", "excel", "pdf", "print", "colvis"],
+        columnDefs: [{ visible: false, targets: [8, 9, 10, 11, 12] }],
+      })
+      .buttons()
+      .container()
+      .appendTo("#table-wrapper .col-md-6:eq(0)");
+  });
+
+  function showAvatar(avatar) {
+    document
+      .getElementById("avatarImage")
+      .setAttribute("src", "/public/uploads/avatar/" + avatar);
+    $("#avatarModal").modal("show");
+  }
+
+  function showReferredUsers(referralCode) {
+    document.getElementById("body").innerHTML =
+      '<div class="w-100 d-flex align-items-center justify-content-center"><div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div></div>';
+
+    $("#referralModal").modal("show");
+
+    $.ajax({
+      type: "GET",
+      url: "/admin/users/referred/" + referralCode,
+      success: function (response) {
+        document.getElementById("body").innerHTML = response;
+      },
+    });
+  }
+
+  function showReceipt(receipt) {
+    document
+      .getElementById("receiptImage")
+      .setAttribute("src", "/public/uploads/receipt/" + receipt);
+    $("#receiptModal").modal("show");
+  }
+</script>

@@ -1,0 +1,21 @@
+<% for (var i = 0; i < activeNotifications.length; i++) { %>
+<div class="col-md-4">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <div class="w-100 d-flex align-items-center flex-column">
+        <img
+          style="width: 50px; height: 50px; border-radius: 50%"
+          src="/public/uploads/avatar/<%= activeNotifications[i].User.avatar %>"
+        />
+
+        <p class="mb-0 mt-2">
+          <%= activeNotifications[i].User.first_name %> <%=
+          activeNotifications[i].User.last_name %>
+        </p>
+        <p class="mb-0"><%= activeNotifications[i].User.phone %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% } %>
