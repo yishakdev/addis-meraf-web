@@ -72,15 +72,15 @@ const authController = {
         })
       );
 
-      // Create Notification
-      await models.Notification.create({
-        payer_id: createUser.id,
-        receiver_id: req.body.receiver_id,
-        status: "pending",
-        payed_amount: 2000,
-        round: 1,
-        receipt: req.files.roundReceipt[0].filename,
-      });
+      // // Create Notification
+      // await models.Notification.create({
+      //   payer_id: createUser.id,
+      //   receiver_id: req.body.receiver_id,
+      //   status: "pending",
+      //   payed_amount: 2000,
+      //   round: 1,
+      //   receipt: req.files.roundReceipt[0].filename,
+      // });
 
       // Give Point For The Referring User
       const referringUser = await models.User.findOne({
@@ -91,7 +91,7 @@ const authController = {
 
       await models.User.update(
         {
-          point: JSON.stringify(parseInt(referringUser.point) + 80),
+          point: JSON.stringify(parseInt(referringUser.point) + 150),
         },
         {
           where: {
@@ -412,15 +412,15 @@ const authController = {
         })
       );
 
-      // Create Notification
-      await models.Notification.create({
-        payer_id: createUser.id,
-        receiver_id: req.body.receiver_id,
-        status: "pending",
-        payed_amount: 2000,
-        round: 1,
-        receipt: req.files.roundReceipt[0].filename,
-      });
+      // // Create Notification
+      // await models.Notification.create({
+      //   payer_id: createUser.id,
+      //   receiver_id: req.body.receiver_id,
+      //   status: "pending",
+      //   payed_amount: 2000,
+      //   round: 1,
+      //   receipt: req.files.roundReceipt[0].filename,
+      // });
 
       // Give Point For The Referring User
       const referringUser = await models.User.findOne({
@@ -431,7 +431,7 @@ const authController = {
 
       await models.User.update(
         {
-          point: JSON.stringify(parseInt(referringUser.point) + 80),
+          point: JSON.stringify(parseInt(referringUser.point) + 150),
         },
         {
           where: {
