@@ -160,7 +160,11 @@ const paymentController = {
         return res.redirect("back");
       }
 
-      const allUsers = await models.User.findAll();
+      const allUsers = await models.User.findAll({
+        where: {
+          status: "pending"
+        }
+      });
       var index = allUsers.findIndex((obj) => obj.id == req.session.userId);
       var index = index + 1;
       const paidUserIndex = Math.floor(index / 8);

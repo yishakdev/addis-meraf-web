@@ -22,7 +22,7 @@ router.post(
   uploadRegFiles.fields([
     { name: "avatar", maxCount: 1 },
     { name: "receipt", maxCount: 1 },
-    { name: "roundReceipt", maxCount: 1 },
+    // { name: "roundReceipt", maxCount: 1 },
   ]),
   authController.registerFromAPI
 );

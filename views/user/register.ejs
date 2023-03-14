@@ -252,7 +252,7 @@
                           </h1>
                           <p>
                             In order to access Addis Meraf each user must pay
-                            400 BR registration fee to acquire digital book with
+                            500 BR registration fee to acquire digital book with
                             unique ID number. Use the following information to
                             pay to Addis Meraf.
                           </p>
@@ -301,7 +301,7 @@
                         </button>
                       </div>
 
-                      <div id="stage5" class="d-none">
+                      <!-- <div id="stage5" class="d-none">
                         <div class="text-center">
                           <h1 class="h4 text-gray-900 mb-4">
                             Start Your First Round
@@ -376,7 +376,7 @@
                           Complete Registration
                         </button>
                         <% } %>
-                      </div>
+                      </div> -->
                     </form>
                     <hr />
 
@@ -454,16 +454,16 @@
         document.getElementById("receiptLabel").innerText = "Image Selected";
       };
 
-      document.getElementById("roundReceipt").onchange = function () {
-        document.getElementById("roundReceiptLabel").innerText =
-          "Image Selected";
-      };
+      // document.getElementById("roundReceipt").onchange = function () {
+      //   document.getElementById("roundReceiptLabel").innerText =
+      //     "Image Selected";
+      // };
 
       const stage1Btn = document.getElementById("stage1Btn");
       const stage2Btn = document.getElementById("stage2Btn");
       const stage3Btn = document.getElementById("stage3Btn");
       const stage4Btn = document.getElementById("stage4Btn");
-      const stage5Btn = document.getElementById("stage5Btn");
+      // const stage5Btn = document.getElementById("stage5Btn");
 
       const stage1 = document.getElementById("stage1");
       const stage2 = document.getElementById("stage2");
@@ -597,20 +597,23 @@
           return alert("Upload Receipt First!");
         }
 
-        stage4.classList.add("d-none");
-        stage5.classList.remove("d-none");
-      });
-
-      stage5Btn.addEventListener("click", function () {
-        const receipt = document.getElementById("roundReceipt");
-
-        if (receipt.value == "") {
-          return alert("Upload Receipt First!");
-        }
-
         const form = document.getElementById("registrationForm");
         form.submit();
+
+        // stage4.classList.add("d-none");
+        // stage5.classList.remove("d-none");
       });
+
+      // stage5Btn.addEventListener("click", function () {
+      //   const receipt = document.getElementById("roundReceipt");
+
+      //   if (receipt.value == "") {
+      //     return alert("Upload Receipt First!");
+      //   }
+
+      //   const form = document.getElementById("registrationForm");
+      //   form.submit();
+      // });
     </script>
   </body>
 </html>
