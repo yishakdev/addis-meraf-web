@@ -61,8 +61,25 @@
             <div class="card">
               <div class="card-body">
                 <p>
-                  Unable To Show Bank Information. Please Use This Phone Number
-                  To Get Support: +251911352321 / +251919202172 / +251932711072
+                  <!-- Unable To Show Bank Information. Please Use This Phone Number
+                  To Get Support: +251911352321 / +251919202172 / +251932711072 -->
+                </p>
+
+                <p class="card-text">
+                  <strong>Bank Name:</strong>
+                  Commercial Bank Of Ethiopia
+                </p>
+                <p class="card-text">
+                  <strong>Account Holder Name:</strong>
+                  Asfaw Abebe and Minilik Dibabe
+                </p>
+                <p class="card-text">
+                  <strong>Account Number:</strong>
+                  1000539404761
+                </p>
+                <p class="card-text">
+                  <strong>Amount To Pay:</strong>
+                  <%= amountToPay %> ETB
                 </p>
               </div>
             </div>
@@ -108,6 +125,12 @@
               id="form"
               enctype="multipart/form-data"
             >
+              <input
+                type="hidden"
+                name="type"
+                value="<% if (typeof paidUser!='undefined' ) { %>normal<% } else {
+              %>breaker<%}%>"
+              />
               <div class="form-group">
                 <div class="custom-file">
                   <input

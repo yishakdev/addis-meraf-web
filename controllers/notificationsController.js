@@ -60,133 +60,134 @@ const notificationsController = {
     }
   },
   approvePendingNotificationFromWeb: async function (req, res) {
-    try {
-      const notification = await models.Notification.findOne({
+    // try {
+    const notification = await models.Notification.findOne({
+      where: {
+        id: req.params.id,
+      },
+    });
+
+    if (notification.receiver_id != req.session.userId) {
+      req.flash("error", "Something Went Wrong!");
+      return res.redirect("back");
+    }
+
+    const payerUser = await models.User.findOne({
+      where: {
+        id: notification.payer_id,
+      },
+    });
+
+    const receiverUser = await models.User.findOne({
+      where: {
+        id: notification.receiver_id,
+      },
+    });
+
+    const rounds = await models.Round.findAll();
+
+    const nextRound = function (round) {
+      if (parseInt(round) < rounds.length) {
+        return parseInt(round) + 1;
+      } else if (parseInt(round) == rounds.length) {
+        return 1;
+      }
+    };
+
+    // Check If The User Has Paid Commission
+    if (
+      parseInt(receiverUser.numberOfApprovals) >= 2 &&
+      receiverUser.hasPayedCommission == "false" &&
+      parseInt(receiverUser.id) > 7
+    ) {
+      const round = await models.Round.findOne({
         where: {
-          id: req.params.id,
+          id: receiverUser.round,
         },
       });
 
-      if (notification.receiver_id != req.session.userId) {
-        req.flash("error", "Something Went Wrong!");
-        return res.redirect("back");
-      }
+      req.flash(
+        "error",
+        "You Need To Pay Commission Amount Of ETB " +
+          round.commissionAmount +
+          " In Order To Approve The Rest Notifications. Click On The Button Below For Paying. <br /> <br /> <a class='btn btn-sm btn-primary' href='/user/payment/pay-commission?amount=" +
+          round.commissionAmount +
+          "'>Pay Commission</a>"
+      );
+      return res.redirect("back");
+    }
 
-      const payerUser = await models.User.findOne({
+    // Increase Number Of Approvals
+    // await models.User.update(
+    //   {
+    //     numberOfApprovals: parseInt(receiverUser.numberOfApprovals) + 1,
+    //   },
+    //   {
+    //     where: {
+    //       id: notification.receiver_id,
+    //     },
+    //   }
+    // );
+
+    // if (parseInt(receiverUser.numberOfApprovals) >= 2) {
+    //   // Finish Current Round
+    //   await models.User.update(
+    //     {
+    //       hasFinishedCurrentRound: "true",
+    //     },
+    //     {
+    //       where: {
+    //         id: notification.receiver_id,
+    //       },
+    //     }
+    //   );
+    // }
+
+    // Approve Notification
+    await models.Notification.update(
+      {
+        status: "active",
+      },
+      {
+        where: {
+          id: notification.id,
+        },
+      }
+    );
+
+    // Increase Payer Round
+    await models.User.update(
+      {
+        round: nextRound(payerUser.round),
+        hasFinishedCurrentRound: "false",
+        hasFinishedCurrentRound: "false",
+        numberOfApprovals: 0,
+      },
+      {
         where: {
           id: notification.payer_id,
         },
-      });
+      }
+    );
 
-      const receiverUser = await models.User.findOne({
+    // Increase Receiver Balance
+    await models.User.update(
+      {
+        balance:
+          parseInt(receiverUser.balance) + parseInt(notification.payed_amount),
+      },
+      {
         where: {
           id: notification.receiver_id,
         },
-      });
-
-      const nextRound = function (round) {
-        if (parseInt(round) < 3) {
-          return parseInt(round) + 1;
-        } else if (parseInt(round) == 3) {
-          return 1;
-        }
-      };
-
-      // Check If The User Has Paid Commission
-      if (
-        parseInt(receiverUser.numberOfApprovals) >= 4 &&
-        receiverUser.hasPayedCommission == "false" &&
-        parseInt(receiverUser.id) > 7
-      ) {
-        const round = await models.Round.findOne({
-          where: {
-            title: receiverUser.round,
-          },
-        });
-
-        req.flash(
-          "error",
-          "You Need To Pay Commission Amount Of ETB " +
-            round.commissionAmount +
-            " In Order To Approve The Rest Notifications. Click On The Button Below For Paying. <br /> <br /> <a class='btn btn-sm btn-primary' href='/user/payment/pay-commission?amount=" +
-            round.commissionAmount +
-            "'>Pay Commission</a>"
-        );
-        return res.redirect("back");
       }
+    );
 
-      if (parseInt(receiverUser.numberOfApprovals) >= 7) {
-        // Finish Current Round
-        await models.User.update(
-          {
-            hasFinishedCurrentRound: "true",
-          },
-          {
-            where: {
-              id: notification.receiver_id,
-            },
-          }
-        );
-      }
-
-      // Increase Number Of Approvals
-      await models.User.update(
-        {
-          numberOfApprovals: parseInt(receiverUser.numberOfApprovals) + 1,
-        },
-        {
-          where: {
-            id: notification.receiver_id,
-          },
-        }
-      );
-
-      // Approve Notification
-      await models.Notification.update(
-        {
-          status: "active",
-        },
-        {
-          where: {
-            id: notification.id,
-          },
-        }
-      );
-
-      // Increase Payer Round
-      await models.User.update(
-        {
-          round: nextRound(payerUser.round),
-          hasFinishedCurrentRound: "false",
-          hasFinishedCurrentRound: "false",
-          numberOfApprovals: 0,
-        },
-        {
-          where: {
-            id: notification.payer_id,
-          },
-        }
-      );
-
-      // Increase Receiver Balance
-      await models.User.update(
-        {
-          balance:
-            parseInt(receiverUser.balance) +
-            parseInt(notification.payed_amount),
-        },
-        {
-          where: {
-            id: notification.receiver_id,
-          },
-        }
-      );
-
-      req.flash("message", "Notification Approved Successfully!");
-      return res.redirect("back");
-    } catch (err) {
-      return res.send("Something Went Wrong!");
-    }
+    req.flash("message", "Notification Approved Successfully!");
+    return res.redirect("back");
+    // } catch (err) {
+    //   return res.send("Something Went Wrong!");
+    // }
   },
   getActiveNotificationFromWeb: async function (req, res) {
     try {
@@ -278,22 +279,24 @@ const notificationsController = {
         },
       });
 
+      const rounds = await models.User.findAll();
+
       const nextRound = function (round) {
-        if (parseInt(round) < 3) {
+        if (parseInt(round) < rounds.length) {
           return parseInt(round) + 1;
-        } else if (parseInt(round) == 3) {
+        } else if (parseInt(round) == rounds.length) {
           return 1;
         }
       };
 
       if (
-        parseInt(receiverUser.numberOfApprovals) >= 4 &&
+        parseInt(receiverUser.numberOfApprovals) >= 2 &&
         receiverUser.hasPayedCommission == "false" &&
         parseInt(receiverUser.id) > 7
       ) {
         const round = await models.Round.findOne({
           where: {
-            title: receiverUser.round,
+            id: receiverUser.round,
           },
         });
 
@@ -308,7 +311,7 @@ const notificationsController = {
         });
       }
 
-      if (parseInt(receiverUser.numberOfApprovals) >= 7) {
+      if (parseInt(receiverUser.numberOfApprovals) >= 3) {
         // Finish Current Round
         await models.User.update(
           {
