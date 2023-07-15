@@ -57,91 +57,99 @@ const paymentController = {
     }
   },
   payFromWeb: async function (req, res) {
-    try {
-      const user = await models.User.findOne({
-        where: {
-          id: req.session.userId,
-        },
-      });
+    // try {
+    const user = await models.User.findOne({
+      where: {
+        id: req.session.userId,
+      },
+    });
 
-      // Check If The User Can Pay
-      if (parseInt(req.session.userId) <= 7) {
-        req.flash("error", "You Cannot Pay!");
-        return res.redirect("back");
-      }
-
-      // Check If The User Has Made A Payment Request
-      const checkNotification = await models.Notification.findOne({
-        where: {
-          payer_id: req.session.userId,
-          status: "pending",
-        },
-      });
-
-      if (checkNotification) {
-        req.flash(
-          "error",
-          "You Have Already Made a Payment Request. Please Wait For The User To Approve!"
-        );
-        return res.redirect("back");
-      }
-
-      // Check If The User Has Finished Current Round
-      if (
-        user.hasFinishedCurrentRound != "true" &&
-        user.hasPayedCommission == "true"
-      ) {
-        req.flash("error", "You Need To Finish Your Current Round First!");
-        return res.redirect("back");
-      }
-
-      // Check If The User Is Starting The Correct Round
-      const nextRound = function (round) {
-        if (parseInt(round) < 3) {
-          return parseInt(round) + 1;
-        } else if (parseInt(round) == 3) {
-          return 1;
-        }
-      };
-
-      if (parseInt(req.params.round) != nextRound(user.round)) {
-        req.flash(
-          "error",
-          "You Need To Finish Round " + nextRound(user.round) + " First!"
-        );
-        return res.redirect("back");
-      }
-
-      const allUsers = await models.User.findAll();
-      var index = allUsers.findIndex((obj) => obj.id == req.session.userId);
-
-      var index = index + 1;
-
-      const paidUserIndex = Math.floor(index / 8);
-
-      const paidUser = allUsers[paidUserIndex - 1];
-
-      if (paidUser.hasFinishedCurrentRound == "true") {
-        paidUser = undefined;
-      }
-
-      const round = await models.Round.findOne({
-        where: {
-          title: req.params.round,
-        },
-      });
-
-      return res.render("user/pay.ejs", {
-        user: user,
-        error: req.flash("error"),
-        message: req.flash("message"),
-        paidUser: paidUser,
-        round: req.params.round,
-        amountToPay: round.price,
-      });
-    } catch (err) {
-      return res.send("Something Went Wrong!");
+    // Check If The User Can Pay
+    if (parseInt(req.session.userId) <= 7) {
+      req.flash("error", "You Cannot Pay!");
+      return res.redirect("back");
     }
+
+    // Check If The User Has Made A Payment Request
+    const checkNotification = await models.Notification.findOne({
+      where: {
+        payer_id: req.session.userId,
+        status: "pending",
+      },
+    });
+
+    if (checkNotification) {
+      req.flash(
+        "error",
+        "You Have Already Made a Payment Request. Please Wait For The User To Approve!"
+      );
+      return res.redirect("back");
+    }
+
+    // // Check If The User Has Finished Current Round
+    // if (
+    //   user.hasFinishedCurrentRound != "true"
+    //   // &&
+    //   // user.hasPayedCommission == "true"
+    // ) {
+    //   req.flash("error", "You Need To Finish Your Current Round First!");
+    //   return res.redirect("back");
+    // }
+
+    // Check If The User Is Starting The Correct Round
+    const rounds = await models.User.findAll();
+
+    const nextRound = function (round) {
+      if (parseInt(round) < rounds.length) {
+        return parseInt(round) + 1;
+      } else if (parseInt(round) == rounds.length) {
+        return 1;
+      }
+    };
+
+    if (parseInt(req.params.round) != nextRound(user.round)) {
+      req.flash(
+        "error",
+        "You Need To Finish Round " + nextRound(user.round) + " First!"
+      );
+      return res.redirect("back");
+    }
+
+    const allUsers = await models.User.findAll({
+      where: {
+        status: "active",
+      },
+    });
+    var index = allUsers.findIndex((obj) => obj.id == req.session.userId);
+
+    var index = index + 1;
+
+    const paidUserIndex = Math.floor(index / 4);
+
+    // 244 - 122
+    var paidUser = allUsers[paidUserIndex - 1 - 122];
+
+    if (paidUser.hasFinishedCurrentRound == "true") {
+      paidUser = undefined;
+    }
+
+    const round = await models.Round.findOne({
+      where: {
+        id: req.params.round,
+      },
+    });
+
+    return res.render("user/pay.ejs", {
+      user: user,
+      error: req.flash("error"),
+      message: req.flash("message"),
+      paidUser: paidUser,
+      round: req.params.round,
+      amountToPay: round.price,
+    });
+    // } catch (err) {
+    //   return res.send("Something Went Wrong!");
+    // }
   },
   payFromWebPost: async function (req, res) {
     try {
@@ -162,29 +170,81 @@ const paymentController = {
 
       const allUsers = await models.User.findAll({
         where: {
-          status: "pending"
-        }
+          status: "active",
+        },
       });
       var index = allUsers.findIndex((obj) => obj.id == req.session.userId);
       var index = index + 1;
-      const paidUserIndex = Math.floor(index / 8);
-      const paidUser = allUsers[paidUserIndex - 1];
+      const paidUserIndex = Math.floor(index / 4);
+      const paidUser = allUsers[paidUserIndex - 1 - 122];
 
-      const createNotification = await models.Notification.create({
-        payer_id: req.session.userId,
-        receiver_id: paidUser.id,
-        status: "pending",
-        payed_amount: req.body.amount,
-        round: req.body.round,
-        receipt: req.file.filename,
+      // Increase The Number Of Approvals Here //
+
+      const paidUserr = await models.User.findOne({
+        where: {
+          id: paidUser.id,
+        },
       });
 
-      if (createNotification) {
-        req.flash(
-          "message",
-          "You Have Made Payment Request Successfully. Your Request Will Be Reviewed And Approved Within 24 Hours."
+      await models.User.update(
+        {
+          numberOfApprovals: parseInt(paidUserr.numberOfApprovals) + 1,
+        },
+        {
+          where: {
+            id: paidUser.id,
+          },
+        }
+      );
+
+      if (parseInt(paidUserr.numberOfApprovals) + 1 >= 2) {
+        // Finish Current Round
+        await models.User.update(
+          {
+            hasFinishedCurrentRound: "true",
+          },
+          {
+            where: {
+              id: paidUser.id,
+            },
+          }
         );
-        return res.redirect("/user");
+      }
+
+      // // //
+
+      if (req.body.type == "breaker") {
+        const createBreaker = await models.Breaker.create({
+          payer_id: req.session.userId,
+          receiver_id: paidUser.id,
+          payed_amount: req.body.amount,
+          receipt: req.file.filename,
+        });
+
+        if (createBreaker) {
+          req.flash(
+            "message",
+            "You Have Made Payment Request Successfully. Your Request Will Be Reviewed And Approved Within 24 Hours."
+          );
+          return res.redirect("/user");
+        }
+      } else {
+        const createNotification = await models.Notification.create({
+          payer_id: req.session.userId,
+          receiver_id: paidUser.id,
+          status: "pending",
+          payed_amount: req.body.amount,
+          round: req.body.round,
+          receipt: req.file.filename,
+        });
+
+        if (createNotification) {
+          req.flash(
+            "message",
+            "You Have Made Payment Request Successfully. Your Request Will Be Reviewed And Approved Within 24 Hours."
+          );
+          return res.redirect("/user");
+        }
       }
     } catch (err) {
       return res.send("Something Went Wrong!");
@@ -304,25 +364,78 @@ const paymentController = {
 
       var index = index + 1;
 
-      const paidUserIndex = Math.floor(index / 8);
+      const paidUserIndex = Math.floor(index / 4);
 
-      const paidUser = allUsers[paidUserIndex - 1];
+      // 244 - 122
+      const paidUser = allUsers[paidUserIndex - 1 - 122];
 
-      const createNotification = await models.Notification.create({
-        payer_id: req.body.id,
-        receiver_id: paidUser.id,
-        status: "pending",
-        payed_amount: req.body.amount,
-        round: req.body.round,
-        receipt: req.file.filename,
+      // Increase The Number Of Approvals Here //
+
+      const paidUserr = await models.User.findOne({
+        where: {
+          id: paidUser.id,
+        },
       });
 
-      if (createNotification) {
-        return res.status(201).json({
-          messageType: "alert",
-          message:
-            "You have made payment successfully. Your payment will be reviewed and approved within 24 hours.",
+      await models.User.update(
+        {
+          numberOfApprovals: parseInt(paidUserr.numberOfApprovals) + 1,
+        },
+        {
+          where: {
+            id: paidUser.id,
+          },
+        }
+      );
+
+      if (parseInt(paidUserr.numberOfApprovals) + 1 >= 2) {
+        // Finish Current Round
+        await models.User.update(
+          {
+            hasFinishedCurrentRound: "true",
+          },
+          {
+            where: {
+              id: paidUser.id,
+            },
+          }
+        );
+      }
+
+      // // //
+
+      if (req.body.type == "breaker") {
+        const createBreaker = await models.Breaker.create({
+          payer_id: req.session.userId,
+          receiver_id: paidUser.id,
+          payed_amount: req.body.amount,
+          receipt: req.file.filename,
         });
+
+        if (createBreaker) {
+          return res.status(201).json({
+            messageType: "alert",
+            message:
+              "You have made payment successfully. Your payment will be reviewed and approved within 24 hours.",
+          });
+        }
+      } else {
+        const createNotification = await models.Notification.create({
+          payer_id: req.session.userId,
+          receiver_id: paidUser.id,
+          status: "pending",
+          payed_amount: req.body.amount,
+          round: req.body.round,
+          receipt: req.file.filename,
+        });
+
+        if (createNotification) {
+          return res.status(201).json({
+            messageType: "alert",
+            message:
+              "You have made payment successfully. Your payment will be reviewed and approved within 24 hours.",
+          });
+        }
       }
     } catch (err) {
       return res.status(500).json({
@@ -342,9 +455,9 @@ const paymentController = {
       if (req.body.id == null) {
         index = allUsers.length + 1;
 
-        const paidUserIndex = Math.floor(index / 8);
+        const paidUserIndex = Math.floor(index / 4);
 
-        const paidUser = allUsers[paidUserIndex - 1];
+        const paidUser = allUsers[paidUserIndex - 1 - 122];
 
         if (paidUser.hasFinishedCurrentRound == "true") {
           return res.status(200).send("null");
@@ -358,9 +471,9 @@ const paymentController = {
 
         index = index + 1;
 
-        const paidUserIndex = Math.floor(index / 8);
+        const paidUserIndex = Math.floor(index / 4);
 
-        const paidUser = allUsers[paidUserIndex - 1];
+        const paidUser = allUsers[paidUserIndex - 1 - 122];
 
         if (paidUser.hasFinishedCurrentRound == "true") {
           return res.status(200).send("null");

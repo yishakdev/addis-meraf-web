@@ -20,6 +20,7 @@ const roundController = require("../controllers/roundController");
 const bankController = require("../controllers/bankController");
 const uploadAd = require("../middlewares/uploadAd");
 const settingsController = require("../controllers/settingsController");
+const breakerController = require("../controllers/breakerController");
 
 // Public
 router.get("/", publicController.homePage);
@@ -218,5 +219,15 @@ router.post(
   settingsController.updateTermsAndConditions
 );
 // End Settings
+
+// Breaker
+router.get("/admin/breaker", hasAuthAdmin, breakerController.get);
+router.get(
+  "/admin/breaker/approve/:id",
+  hasAuthAdmin,
+  breakerController.approve
+);
+router.get("/admin/breaker/delete/:id", hasAuthAdmin, breakerController.delete);
+// End Breaker
 
 module.exports = router;

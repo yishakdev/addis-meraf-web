@@ -59,7 +59,7 @@
               </div>
             </div>
 
-            <h1 class="h3 mt-4 text-gray-800">Rounds</h1>
+            <h1 class="h3 mt-4 text-gray-800">Packages</h1>
 
             <% if (error != "") { %>
             <div class="alert alert-danger">
@@ -79,7 +79,7 @@
                     <div
                       class="text-xs font-weight-bold text-primary text-uppercase mb-3"
                     >
-                      Round <%= rounds[i].title %>
+                      <%= rounds[i].title %>
                     </div>
                     <div class="h5 mb-0 font-weight-bold text-gray-800">
                       Price <%= parseInt(rounds[i].price).toLocaleString('en')
@@ -90,9 +90,9 @@
                       %> %>
                     </div>
                     <a
-                      href="/user/payment/pay/<%= rounds[i].title %>"
+                      href="/user/payment/pay/<%= rounds[i].id %>"
                       class="btn btn-primary btn-block mt-3"
-                      >Start Round</a
+                      >Start Package</a
                     >
                   </div>
                 </div>
